@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Welcome Section -->
+    <div class="jumbotron p-4 mb-4 bg-light rounded">
+        <h1 class="display-5">Welcome to Timesheet App</h1>
+        <p class="lead">Manage Employees, Projects, and Timesheets efficiently.</p>
+        <hr class="my-3">
+        <a class="btn btn-primary btn-lg" href="{% url 'employee_list' %}" role="button">View Employees</a>
+        <a class="btn btn-secondary btn-lg" href="{% url 'project_list' %}" role="button">View Projects</a>
+        <a class="btn btn-info btn-lg" href="{% url 'timesheet_list' %}" role="button">View Timesheets</a>
+    </div>
+
+    <!-- Dashboard Metrics -->
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 bg-success text-white">
+                <h4>Total Employees</h4>
+                <h2>{{ total_employees }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 bg-warning text-dark">
+                <h4>Total Projects</h4>
+                <h2>{{ total_projects }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 bg-info text-white">
+                <h4>Total Timesheets</h4>
+                <h2>{{ total_timesheets }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
